@@ -55,6 +55,196 @@ nav a:not(.btn):hover,nav a.act{background-size:100% 2px}
 .stats{background:var(--b);color:#fff;padding:46px 0}
 .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px;text-align:center}
 .sg b{display:block;font:700 clamp(2.2rem,5vw,3.2rem)/1 var(--f)}.sg span{opacity:.85;font-size:.92rem}
+
+/* =========================================
+   RACO BOARD OF TRUSTEES
+========================================= */
+
+.raco-trustees-section {
+    padding: 80px 0;
+    background: #fff;
+}
+
+.raco-trustees-heading {
+    max-width: 680px;
+    margin-bottom: 42px;
+}
+
+.raco-section-label {
+    display: block;
+    margin-bottom: 12px;
+    color: #b47d43;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.raco-trustees-heading h2 {
+    margin: 0 0 14px;
+}
+
+.raco-trustees-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.raco-trustee-card {
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(23, 32, 43, .09);
+    border-radius: 12px;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.raco-trustee-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px rgba(23, 32, 43, .11);
+}
+
+.raco-trustee-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #f4f3f1;
+}
+
+.raco-trustee-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #f4f3f1;
+}
+
+.raco-trustee-number {
+    position: absolute;
+    left: 13px;
+    top: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: #fff;
+    background: #17202B;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.raco-trustee-info {
+    padding: 20px;
+}
+
+.raco-trustee-role {
+    display: block;
+    margin-bottom: 9px;
+    color: #b47d43;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.raco-trustee-info h3 {
+    margin: 0 0 7px;
+    color: #17202B;
+    font-size: 19px;
+    line-height: 1.35;
+}
+
+.raco-trustee-title {
+    margin: 0 0 13px;
+    color: #777;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.raco-trustee-bio {
+    margin: 0;
+    color: #626262;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.raco-trustees-footer {
+    margin-top: 45px;
+    padding-top: 23px;
+    border-top: 1px solid rgba(23, 32, 43, .12);
+}
+
+.raco-trustees-footer span {
+    color: #b47d43;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.raco-trustees-footer p {
+    margin-top: 8px;
+    color: #777;
+    font-size: 14px;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .raco-trustees-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .raco-trustees-section {
+        padding: 55px 0;
+    }
+
+    .raco-trustees-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .raco-trustee-info {
+        padding: 14px;
+    }
+
+    .raco-trustee-info h3 {
+        font-size: 16px;
+    }
+
+    .raco-trustee-role {
+        font-size: 9px;
+    }
+
+    .raco-trustee-bio {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    .raco-trustees-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .raco-trustee-image {
+        aspect-ratio: 5 / 4;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .raco-trustee-card {
+        transition: none;
+    }
+}
+
 /* layout blocks */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .split img,.ph{border-radius:22px;width:100%}
