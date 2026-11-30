@@ -35,6 +35,67 @@ $entityDetails = [
         'description' => 'RACO Broadcasting Network is the media and ICT arm of RACO Commission. Its areas of focus include broadcasting, public awareness, public relations and public consultation services. It uses media and communication platforms to share information, promote awareness and support engagement with the public.'
     ]
 ];
+
+
+$trustees = [
+    [
+        'name' => 'The Visionary',
+        'title' => 'Founder & Visionary Leader',
+        'role' => 'Leadership & Vision',
+        'image' => 'trustees/IMG-20260814-WA0032(1).jpg',
+        'bio' => 'Pioneered the vision of RACO Commission and RACO Schools to eliminate rural illiteracy and restore hope.'
+    ],
+    [
+        'name' => 'Deacon Osas',
+        'title' => 'Member, Board of Trustees',
+        'role' => 'Governance & Operations',
+        'image' => 'trustees/Screenshot_20260814-121416~2.jpg',
+        'bio' => 'Overseeing strategic operations and community outreach programs.'
+    ],
+    [
+        'name' => 'Deacon Obong',
+        'title' => 'Member, Board of Trustees',
+        'role' => 'Welfare & Stewardship',
+        'image' => 'trustees/Screenshot_20260814-121421~2.jpg',
+        'bio' => 'Dedicated to financial accountability and resource management for beneficiaries.'
+    ],
+    [
+        'name' => 'Sister Ekeng',
+        'title' => 'Member, Board of Trustees',
+        'role' => 'Child Protection & Care',
+        'image' => 'trustees/Screenshot_20260814-121425~2.jpg',
+        'bio' => 'Focusing on child welfare, educational materials, and daily feeding programs.'
+    ],
+    [
+        'name' => 'Otunba',
+        'title' => 'Member, Board of Trustees',
+        'role' => 'Community Relations',
+        'image' => 'trustees/Screenshot_20260814-121431~2.jpg',
+        'bio' => 'Fostering partnerships with local government and rural community leaders.'
+    ],
+    [
+        'name' => 'Oluwaseunfunmi',
+        'title' => 'Member, Board of Trustees',
+        'role' => 'Youth & Development',
+        'image' => 'trustees/Screenshot_20260814-121438~2.jpg',
+        'bio' => 'Directing youth vocational skills acquisition and agribusiness initiatives.'
+    ],
+    [
+        'name' => 'Pastor Peter',
+        'title' => 'Member, Board of Trustees',
+        'role' => 'Spiritual Guidance & Welfare',
+        'image' => 'trustees/Screenshot_20260814-121442~2.jpg',
+        'bio' => 'Providing spiritual mentorship, moral education, and psychological support.'
+    ],
+    [
+        'name' => 'Mrs. Elizabeth Daniel',
+        'title' => 'Member, Board of Trustees',
+        'role' => 'Widows Empowerment',
+        'image' => 'trustees/b90d831db93148018a0916ba207277b0.jpg',
+        'bio' => 'Leading empowerment initiatives and trade setups for rural widows.'
+    ]
+];
+
 ?>
 
 <style>
