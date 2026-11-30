@@ -36,6 +36,9 @@ $entityDetails = [
     ]
 ];
 
+/* =========================================
+   BOARD OF TRUSTEES
+========================================= */
 
 $trustees = [
     [
@@ -95,7 +98,6 @@ $trustees = [
         'bio' => 'Leading empowerment initiatives and trade setups for rural widows.'
     ]
 ];
-
 ?>
 
 <style>
@@ -289,12 +291,187 @@ $trustees = [
 }
 
 /* =========================================
+   TRUSTEES SECTION
+========================================= */
+
+.raco-trustees-section {
+    padding: 85px 0;
+    background: #f4f3f1;
+}
+
+.raco-trustees-heading {
+    max-width: 720px;
+    margin-bottom: 42px;
+}
+
+.raco-trustees-heading h2 {
+    margin: 12px 0;
+}
+
+.raco-section-label {
+    display: inline-block;
+    color: #b27c52;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.raco-trustees-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.raco-trustee-card {
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(23,32,43,.07);
+    border-radius: 8px;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.raco-trustee-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 38px rgba(23,32,43,.10);
+}
+
+.raco-trustee-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #e9e7e3;
+}
+
+.raco-trustee-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.raco-trustee-number {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ef806b;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.raco-trustee-info {
+    padding: 21px 19px 24px;
+}
+
+.raco-trustee-role {
+    display: block;
+    color: #b27c52;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.raco-trustee-info h3 {
+    margin: 0 0 6px;
+    color: #17202b;
+    font-family: Fraunces, Georgia, serif;
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.raco-trustee-title {
+    margin: 0 0 13px;
+    color: #777;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.raco-trustee-bio {
+    margin: 0;
+    color: #626262;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.raco-trustees-footer {
+    margin-top: 40px;
+    padding-top: 23px;
+    border-top: 1px solid rgba(23,32,43,.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.raco-trustees-footer span {
+    color: #b27c52;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.raco-trustees-footer p {
+    margin: 0;
+    color: #666;
+    font-size: 13px;
+}
+
+/* =========================================
    RESPONSIVE
 ========================================= */
+
+@media (max-width: 1000px) {
+    .raco-trustees-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
 
 @media (max-width: 900px) {
     .raco-entities {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .raco-trustees-section {
+        padding: 65px 0;
+    }
+
+    .raco-trustees-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .raco-trustee-info {
+        padding: 16px 13px 19px;
+    }
+
+    .raco-trustee-info h3 {
+        font-size: 17px;
+    }
+
+    .raco-trustee-bio {
+        font-size: 12px;
+    }
+
+    .raco-trustees-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
     }
 }
 
@@ -331,17 +508,29 @@ $trustees = [
     }
 }
 
+@media (max-width: 380px) {
+    .raco-trustees-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .raco-trustee-image {
+        aspect-ratio: 5 / 4;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .raco-entity-card,
     .raco-entity-open,
     .raco-modal,
     .raco-modal-panel,
-    .raco-modal-close {
+    .raco-modal-close,
+    .raco-trustee-card {
         transition: none !important;
     }
 }
 </style>
 
+<!-- ABOUT INTRODUCTION -->
 <div class="page">
     <div class="wrap">
         <span class="bar"></span>
@@ -448,7 +637,6 @@ $trustees = [
         </p>
 
         <div class="raco-entities">
-
             <?php foreach ($entityDetails as $index => $entity): ?>
                 <button
                     type="button"
@@ -471,12 +659,9 @@ $trustees = [
                         <h3><?=h($entity['name'])?></h3>
                     </span>
 
-                    <span class="raco-entity-open" aria-hidden="true">
-                        ↗
-                    </span>
+                    <span class="raco-entity-open" aria-hidden="true">↗</span>
                 </button>
             <?php endforeach; ?>
-
         </div>
 
         <p style="margin-top:24px">
@@ -499,7 +684,6 @@ $trustees = [
     hidden
 >
     <div class="raco-modal-panel" role="document">
-
         <button
             type="button"
             class="raco-modal-close"
@@ -514,45 +698,76 @@ $trustees = [
         </span>
 
         <h2 id="racoModalTitle"></h2>
-
         <p id="racoModalDescription"></p>
 
         <div class="raco-modal-footer">
             Part of RACO Commission
         </div>
-
     </div>
 </div>
 
-<!-- PEOPLE BEHIND RACO -->
-<section class="alt">
+<!-- BOARD OF TRUSTEES -->
+<section class="raco-trustees-section">
     <div class="wrap">
-        <span class="bar"></span>
-        <h2>The people behind RACO</h2>
 
-        <p class="lead">
-            RACO's trustees and ambassadors are presented here as part of
-            the people associated with its leadership, governance and
-            community engagement.
-        </p>
+        <div class="raco-trustees-heading rv">
+            <span class="bar"></span>
+            <span class="raco-section-label">Leadership & Governance</span>
 
-        <?php foreach (['Trustees' => 'Board of Trustees', 'Ambassadors' => 'Our ambassadors'] as $g => $t): ?>
+            <h2>Our Board of Trustees</h2>
 
-            <h3 style="margin:38px 0 18px"><?=h($t)?></h3>
+            <p class="lead">
+                Meet the individuals entrusted with guiding RACO Commission's
+                vision, governance and commitment to community development.
+            </p>
+        </div>
 
-            <div class="tm">
-                <?php foreach ($S['team'] as $m): ?>
-                    <?php if ($m[3] === $g): ?>
-                        <div class="mem rv">
-                            <?=photo($m[2], $m[0], 'pt')?>
-                            <b><?=h($m[0])?></b>
-                            <span><?=h($m[1])?></span>
-                        </div>
-                    <?php endif; ?>
-                <?php endforeach; ?>
-            </div>
+        <div class="raco-trustees-grid">
 
-        <?php endforeach; ?>
+            <?php foreach ($trustees as $index => $trustee): ?>
+
+                <article class="raco-trustee-card rv">
+
+                    <div class="raco-trustee-image">
+                        <?=photo(
+                            $trustee['image'],
+                            $trustee['name'],
+                            'raco-trustee-photo'
+                        )?>
+
+                        <span class="raco-trustee-number">
+                            <?=str_pad($index + 1, 2, '0', STR_PAD_LEFT)?>
+                        </span>
+                    </div>
+
+                    <div class="raco-trustee-info">
+
+                        <span class="raco-trustee-role">
+                            <?=h($trustee['role'])?>
+                        </span>
+
+                        <h3><?=h($trustee['name'])?></h3>
+
+                        <p class="raco-trustee-title">
+                            <?=h($trustee['title'])?>
+                        </p>
+
+                        <p class="raco-trustee-bio">
+                            <?=h($trustee['bio'])?>
+                        </p>
+
+                    </div>
+                </article>
+
+            <?php endforeach; ?>
+
+        </div>
+
+        <div class="raco-trustees-footer">
+            <span>RACO COMMISSION</span>
+            <p>Leadership built on vision, service and stewardship.</p>
+        </div>
+
     </div>
 </section>
 
@@ -672,7 +887,6 @@ $trustees = [
             return;
         }
 
-        // Keep keyboard focus inside the open dialog.
         if (event.key === 'Tab') {
             const focusable = modalPanel.querySelectorAll(
                 'button:not([disabled]), a[href], input:not([disabled]), ' +
