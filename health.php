@@ -1,4 +1,3 @@
-
 <?php
 /**
  * RACO Website Health Check
